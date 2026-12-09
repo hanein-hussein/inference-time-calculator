@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate how many independent AI inference attempts are needed to reach a target probability of at least one success.">
+  <meta name="theme-color" content="#101827">
+  <title>Inference Time Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Inference Time Calculator home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span>Inference <b>Lab</b></span>
+    </a>
+    <span class="header-tag">PROBABILITY FOR AI</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">A SMALL PROBABILITY PLAYGROUND</p>
+      <h1>How many tries<br><em>does it take?</em></h1>
+      <p class="lede">Estimate how many independent copies of an AI model you need so that at least one solves your problem.</p>
+    </section>
+
+    <section class="calculator panel" aria-labelledby="calculator-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">THE CALCULATOR</p>
+          <h2 id="calculator-title">Set your goal</h2>
+        </div>
+        <span class="status"><span></span> Live calculation</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-card">
+          <div class="label-line">
+            <label for="successRate">Chance one attempt succeeds</label>
+            <output id="successRateValue" for="successRate">15.9%</output>
+          </div>
+          <input id="successRate" type="range" min="1" max="99" step="0.1" value="15.9">
+          <div class="range-ends"><span>1%</span><span>99%</span></div>
+          <p class="hint">How often does one model attempt solve the bug?</p>
+        </div>
+        <div class="control-card">
+          <div class="label-line">
+            <label for="targetRate">Target chance of at least one success</label>
+            <output id="targetRateValue" for="targetRate">99%</output>
+          </div>
+          <input id="targetRate" type="range" min="50" max="99.9" step="0.1" value="99">
+          <div class="range-ends"><span>50%</span><span>99.9%</span></div>
+          <p class="hint">How confident do you want to be?</p>
+        </div>
+      </div>
+
+      <div class="result-row">
+        <div class="result-copy">
+          <p class="eyebrow">MINIMUM NUMBER OF ATTEMPTS</p>
+          <div class="result-number"><span id="answer">27</span><span class="unit">copies</span></div>
+          <p id="resultSentence" class="result-sentence">27 independent attempts give you at least a 99% chance of one success.</p>
+        </div>
+        <div class="result-ring" aria-label="Target probability indicator">
+          <svg viewBox="0 0 120 120" role="img" aria-labelledby="ringTitle">
+            <title id="ringTitle">Probability achieved</title>
+            <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+            <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <div class="ring-label"><strong id="achievedRate">99.1%</strong><span>achieved</span></div>
+        </div>
+      </div>
+
+      <div class="math-strip">
+        <div>
+          <span class="math-label">THE COMPLEMENT RULE</span>
+          <code>P(at least one success) = 1 − (1 − p)<sup>n</sup></code>
+        </div>
+        <div>
+          <span class="math-label">DIRECT SOLUTION</span>
+          <code>n = ⌈ ln(1 − target) / ln(1 − p) ⌉</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-panel panel" aria-labelledby="chart-title">
+      <div class="panel-heading chart-heading">
+        <div>
+          <p class="eyebrow">SEE THE RELATIONSHIP</p>
+          <h2 id="chart-title">More attempts, higher chance</h2>
+        </div>
+        <div class="legend"><span class="legend-line"></span> Success probability <span class="legend-dash"></span> Your target</div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="probabilityChart" viewBox="0 0 720 300" role="img" aria-label="Graph showing probability of at least one success increasing with the number of attempts">
+          <g id="chartGrid"></g>
+          <path id="chartArea" class="chart-area"></path>
+          <path id="chartLine" class="chart-line"></path>
+          <line id="targetLine" class="target-line"></line>
+          <circle id="chartPoint" class="chart-point" r="5"></circle>
+          <g id="chartLabels"></g>
+        </svg>
+      </div>
+      <div class="chart-foot">
+        <span>Number of independent attempts →</span>
+        <span id="chartMaxLabel">Showing 0–40 copies</span>
+      </div>
+    </section>
+
+    <section class="insight-grid">
+      <article class="panel insight">
+        <span class="insight-icon">01</span>
+        <h3>Why subtract from 1?</h3>
+        <p>“At least one succeeds” is the opposite of “every attempt fails.” It is easier to calculate all failures, then subtract that probability from 1.</p>
+      </article>
+      <article class="panel insight">
+        <span class="insight-icon">02</span>
+        <h3>Why round up?</h3>
+        <p>The number of attempts must be a whole number. Rounding down could leave the result below your target, so we use the ceiling.</p>
+      </article>
+      <article class="panel insight">
+        <span class="insight-icon">03</span>
+        <h3>What does independent mean?</h3>
+        <p>One attempt’s outcome does not change another’s chance. Shared missing information or repeated reasoning can make failures correlated.</p>
+      </article>
+    </section>
+
+    <section class="assumptions panel">
+      <div class="assumption-mark">i</div>
+      <div>
+        <h2>Important assumption</h2>
+        <p>This calculator assumes every attempt has the same success probability and attempts are independent. Running more copies does not guarantee success, and correlated attempts can make the real success probability lower than this estimate.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built to explore probability, not to promise model performance.</span>
+      <a href="https://pai.stanford.edu/" target="_blank" rel="noreferrer">Inspired by Probability for AI ↗</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

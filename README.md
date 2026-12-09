@@ -2,8 +2,7 @@
 
 A small interactive probability calculator: estimate how many independent AI model attempts are needed to reach a target probability that **at least one** attempt succeeds.
 
-**Live demo:** enable GitHub Pages for this repository (Settings → Pages → Deploy from a branch → `main` / root).
-
+**Live demo:** [Try the Inference Time Calculator](https://hanein-hussein.github.io/inference-time-calculator/)
 ![Project status](https://img.shields.io/badge/status-learning%20project-78e0c3)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-success)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -54,13 +53,6 @@ No installation is required.
 1. Clone or download this repository.
 2. Open `index.html` in a browser.
 
-## Deploy with GitHub Pages
-
-1. Push the project files to a GitHub repository.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`.
-5. Save. GitHub will provide the public site URL.
 
 ## Assumptions and limitations
 
